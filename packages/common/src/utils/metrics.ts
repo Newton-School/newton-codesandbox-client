@@ -157,7 +157,7 @@ export function persistMeasurements(data: {
 
   // Ignore external call for on-prem deploys
   // @ts-ignore
-  if (window._env_?.IS_ONPREM === 'true') {
+  if (true || window._env_?.IS_ONPREM === 'true') { // NS-15310: no Sandpack telemetry
     return Promise.resolve();
   }
 

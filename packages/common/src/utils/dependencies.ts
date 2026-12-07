@@ -29,7 +29,7 @@ interface JsDelivrApiResult {
 
 async function fetchAllVersions(dep: string): Promise<JsDelivrApiResult> {
   return fetchWithRetries<JsDelivrApiResult>(
-    `https://d1au00nsa3haqe.cloudfront.net/v1/package/npm/${dep}`
+    `https://jsdelivr-data-mirror.newtonschool.co/v1/package/npm/${dep}`
   );
 }
 
@@ -39,7 +39,7 @@ const resolveVersionFromUnpkg = (
   version: string
 ): Promise<string> => {
   return fetchWithRetries(
-    `https://d1ks0e82elkklw.cloudfront.net/${dep}@${encodeURIComponent(version)}/package.json`
+    `https://unpkg-mirror.newtonschool.co/${dep}@${encodeURIComponent(version)}/package.json`
   ).then(x => x.version);
 };
 

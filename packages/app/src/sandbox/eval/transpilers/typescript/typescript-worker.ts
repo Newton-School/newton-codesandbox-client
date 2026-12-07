@@ -15,7 +15,7 @@ async function compile(data) {
 
   if (typescriptVersion !== '3.4.1') {
     self.importScripts(
-      `https://d1ks0e82elkklw.cloudfront.net/typescript@${typescriptVersion}/lib/typescript.js`
+      `https://unpkg-mirror.newtonschool.co/typescript@${typescriptVersion}/lib/typescript.js`
     );
   }
 
