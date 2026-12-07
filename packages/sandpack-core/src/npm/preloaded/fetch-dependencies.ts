@@ -22,8 +22,8 @@ const DEV_URLS = {
 // eslint-disable-next-line
 const PROD_URLS = {
   packager:
-    'https://aiwi8rnkp5.execute-api.eu-west-1.amazonaws.com/prod/packages',
-  bucket: 'https://d19njnj6gdcz3s.cloudfront.net',
+    'https://csb-packager-api-mirror.newtonschool.co/prod/packages',
+  bucket: 'https://csb-packager-mirror.newtonschool.co',
 };
 
 const URLS = PROD_URLS;

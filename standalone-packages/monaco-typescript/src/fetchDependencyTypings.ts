@@ -131,7 +131,7 @@ export function absolute(path: string) {
 
 const UNPKG = true;
 
-const ROOT_URL = UNPKG ? `https://d1ks0e82elkklw.cloudfront.net/` : `https://d1o1ymldlm5b10.cloudfront.net/npm/`;
+const ROOT_URL = UNPKG ? `https://unpkg-mirror.newtonschool.co/` : `https://jsdelivr-mirror.newtonschool.co/npm/`;
 const loadedTypings = [];
 
 /**
@@ -271,13 +271,13 @@ const transformFiles = dir =>
 const getFileMetaData = (dependency, version, depPath) => {
   if (UNPKG) {
     const usedDepPath = /\/$/.test(depPath) ? depPath : (depPath + '/');
-    return doFetch(`https://d1ks0e82elkklw.cloudfront.net/${dependency}@${version}${usedDepPath}?meta`)
+    return doFetch(`https://unpkg-mirror.newtonschool.co/${dependency}@${version}${usedDepPath}?meta`)
       .then(response => JSON.parse(response))
       .then(transformFiles);
   }
 
   return doFetch(
-    `https://d1au00nsa3haqe.cloudfront.net/v1/package/npm/${dependency}@${version}/flat`
+    `https://jsdelivr-data-mirror.newtonschool.co/v1/package/npm/${dependency}@${version}/flat`
   )
     .then(response => JSON.parse(response))
     .then(response =>
@@ -430,7 +430,7 @@ export async function fetchAndAddDependencies(
       let depVersion = version;
 
       try {
-        await doFetch(`https://d1ks0e82elkklw.cloudfront.net/${dep}@${version}/package.json`)
+        await doFetch(`https://unpkg-mirror.newtonschool.co/${dep}@${version}/package.json`)
           .then(x => JSON.parse(x))
           .then(x => {
             depVersion = x.version;
